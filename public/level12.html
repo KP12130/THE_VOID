@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - PHASE 12 - THE TRUTH</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #000; overflow: hidden; }
+        #glitch-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #f00;
+            font-family: 'Courier New', Courier, monospace;
+            text-shadow: 2px 2px #500;
+        }
+        .warning { font-size: 3em; font-weight: bold; margin-bottom: 20px; animation: blink 0.1s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div id="wrapper" style="border-color: #f00; box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); background: rgba(20, 0, 0, 0.9);">
+        <div id="glitch-container">
+            <div class="warning glitch" data-text="SYSTEM VIOLATION">SYSTEM VIOLATION</div>
+            <marquee style="color: #f00; font-family: monospace; font-size: 14px; background: #200; padding: 5px; margin-bottom: 20px;">
+                CRITICAL_FAILURE // MEMORY_LEAK // UNAUTHORIZED_ACCESS_DETECTED // TRACING_IDENTITY...
+            </marquee>
+            
+            <div class="typewriter" style="color: #ffaaaa; margin-bottom: 20px;">
+                IDENTIFICATION PROTOCOL ENGAGED.
+            </div>
+            
+            <p style="color: #aaa; font-size: 0.9em; margin-bottom: 30px;">
+                You have reached the edge of the simulation.<br>
+                The Void recognizes its architect.<br>
+                Who are you?
+            </p>
+            
+            <div class="level active" style="border: none; display: flex; flex-direction: column; align-items: center;">
+                <input type="text" id="input-12" placeholder="IDENTITY_TOKEN..." style="background: #100; border: 1px solid #f00; color: #f00; width: 300px;">
+                <button onclick="submitAnswer(12)" style="background: #f00; color: #000; border: none; font-weight: bold; margin-top: 20px; width: 150px;">AUTHENTICATE</button>
+                <p class="error" id="error-12" style="color: #ff0; font-family: monospace; margin-top: 15px;"></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

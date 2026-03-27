@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - Phase 10 - The Core</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #fff; transition: background-color 1s; }
+        .tiny-pixel {
+            width: 1px;
+            height: 1px;
+            background-color: #000;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+        #level-10 { display: none; }
+    </style>
+</head>
+<body>
+    <div class="tiny-pixel"></div>
+    <div id="wrapper" style="opacity: 0; pointer-events: none; transition: opacity 1s;">
+        <h1 class="glitch" data-text="CORE MELTDOWN">CORE MELTDOWN</h1>
+        <div id="level-10" class="level active">
+            <h2>Phase 10: Runtime Execution</h2>
+            <p>You have compiled the shards. Type the final command to initiate the sequence.</p>
+            <input type="text" id="input-10" placeholder="Enter core meltdown key...">
+            <button onclick="submitAnswer(10)">SUBMIT</button>
+            <p class="error" id="error-10"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="core.js"></script>
+</body>
+</html>

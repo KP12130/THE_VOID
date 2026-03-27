@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - ARG Challenge - Phase 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="wrapper">
+        <h1 class="glitch" data-text="THE VOID">THE VOID</h1>
+        <div id="level-2" class="level active">
+            <h2>Phase 2: Subtext</h2>
+            <p>Sometimes the answer is right in front of you, structured in the foundation. Inspect closely.</p>
+            <div id="void" data-secret="OBSIDIAN" class="invisible-struct"></div> <!-- HIDDEN ANSWER HERE -->
+            <input type="text" id="input-2" placeholder="Enter passphrase...">
+            <button onclick="submitAnswer(2)">SUBMIT</button>
+            <p class="error" id="error-2"></p>
+        </div>
+    </div>
+    <!-- Level 2 non-standard JS Comment Trick as well -->
+    <script>
+        // The password you seek is not here.
+        /*@cc_on 
+          @if (@_jscript_version >= 4)
+             var void_pass = "OBSIDIAN"; // Maybe it is here?
+          @end
+        @*/
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

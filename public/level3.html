@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - ARG Challenge - Phase 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="wrapper">
+        <h1 class="glitch" data-text="THE VOID">THE VOID</h1>
+        <div id="level-3" class="level active">
+            <h2>Phase 3: The Cipher</h2>
+            <p>Decode the paradox.</p>
+            <p class="riddle">Riddle: I am the absence of light. What am I? (The key is your answer)</p>
+            <p class="cipher">U0FJS0dPTw==</p>
+            <p style="font-size: 0.8em; color: #444;">(Base64 -> Vigenère Cipher)</p>
+            <input type="text" id="input-3" placeholder="Enter passphrase...">
+            <button onclick="submitAnswer(3)">SUBMIT</button>
+            <p class="error" id="error-3"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - Phase 11 - The Storm</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .shard-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 40px 0; }
+        .shard { border: 1px solid #1a1a1a; padding: 15px; background: #080808; font-family: monospace; font-size: 12px; word-break: break-all; }
+        .shard h3 { color: #555; margin-top: 0; }
+        #matrix-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.1; }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+    <div id="wrapper">
+        <h1 class="glitch" data-text="CRYPTOGRAPHIC STORM">CRYPTOGRAPHIC STORM</h1>
+        <div id="level-11" class="level active">
+            <h2>Phase 11: The Decryptor's Nightmare</h2>
+            <p>Three shards. Three locks. One truth. Recover the fragments and unite them.</p>
+            
+            <div class="shard-grid">
+                <div class="shard">
+                    <h3>SHARD A (Index)</h3>
+                    <p style="color: #555;">[SEARCH THE DISALLOWED]</p>
+                </div>
+                <div class="shard">
+                    <h3>SHARD B (AES-256)</h3>
+                    <p>7b04586f7f2d4f58c49e25d2... (Key is in Level 10 Console Warn)</p>
+                </div>
+                <div class="shard">
+                    <h3>SHARD C (XOR Cipher)</h3>
+                    <p>04 0b 0c 03 0e (Key is the ASCII value of 'B')</p>
+                </div>
+            </div>
+
+            <input type="text" id="input-11" placeholder="Enter unified passcode...">
+            <button onclick="submitAnswer(11)">UNIFY</button>
+            <p class="error" id="error-11"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "01010101VOIDVOID";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0f0";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+    </script>
+</body>
+</html>

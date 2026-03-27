@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - ARG Challenge - System Override</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .terminal {
+            background-color: #050505;
+            color: #0f0;
+            font-family: monospace;
+            padding: 20px;
+            width: 80%;
+            height: 300px;
+            margin: 20px auto;
+            border: 1px solid #0f0;
+            text-align: left;
+            overflow-y: scroll;
+        }
+        .terminal-input-line {
+            display: flex;
+        }
+        .terminal-input-line span {
+            margin-right: 10px;
+        }
+        .terminal-input {
+            background: transparent;
+            border: none;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 16px;
+            flex-grow: 1;
+            outline: none;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <h1 class="glitch" data-text="TERMINAL ACCESS">TERMINAL ACCESS</h1>
+        <div id="level-6" class="level active">
+            <h2>Phase 6: Deep System</h2>
+            <p>You have bypassed the outer shell. Find the override code.</p>
+            
+            <div class="terminal" id="term-box">
+                <div id="term-output">
+                    <div>VoidOS v1.0.9 loaded. Type 'help' for available commands.</div>
+                </div>
+                <div class="terminal-input-line">
+                    <span>guest@void:~$</span>
+                    <input type="text" id="term-input" class="terminal-input" autocomplete="off" autofocus>
+                </div>
+            </div>
+
+            <input type="text" id="input-6" placeholder="Enter override code...">
+            <button onclick="submitAnswer(6)">SUBMIT</button>
+            <p class="error" id="error-6"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        const termInput = document.getElementById('term-input');
+        const termOutput = document.getElementById('term-output');
+        
+        const files = {
+            'readme.txt': 'SYSTEM OVERRIDE CODE (Hex): 54 33 52 4d 31 4e 34 4c 5f 30 56 33 52 52 31 44 33',
+            'system.log': 'ERROR: Master key extracted.\nWARNING: Intruder detected in sector 7.\nABORTING...'
+        };
+
+        termInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                let response = '';
+                
+                if (cmd === 'help') {
+                    response = 'Available commands: help, ls, clear, cat [file]';
+                } else if (cmd === 'ls') {
+                    response = Object.keys(files).join('  ');
+                } else if (cmd.startsWith('cat ')) {
+                    const filename = cmd.split(' ')[1];
+                    if (files[filename]) {
+                        response = files[filename];
+                    } else {
+                        response = `cat: ${filename}: No such file or directory`;
+                    }
+                } else if (cmd === 'clear') {
+                    termOutput.innerHTML = '';
+                    this.value = '';
+                    return;
+                } else if (cmd !== '') {
+                    response = `command not found: ${cmd.split(' ')[0]}`;
+                }
+
+                termOutput.innerHTML += `<div>guest@void:~$ ${this.value}</div>`;
+                if (response) {
+                    response.split('\n').forEach(line => {
+                        termOutput.innerHTML += `<div>${line}</div>`;
+                    });
+                }
+                
+                this.value = '';
+                const box = document.getElementById('term-box');
+                box.scrollTop = box.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
